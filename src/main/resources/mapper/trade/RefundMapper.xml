@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yufan.secondmall.trade.dao.RefundMapper">
+  <resultMap id="BaseResultMap" type="com.yufan.secondmall.trade.domain.RefundDO">
+    <id column="id" property="id"/>
+    <result column="refund_no" property="refundNo"/>
+    <result column="order_no" property="orderNo"/>
+    <result column="payment_no" property="paymentNo"/>
+    <result column="amount" property="amount"/>
+    <result column="reason" property="reason"/>
+    <result column="reason_desc" property="reasonDesc"/>
+    <result column="status" property="status"/>
+    <result column="apply_user_id" property="applyUserId"/>
+    <result column="order_status_before" property="orderStatusBefore"/>
+    <result column="third_refund_no" property="thirdRefundNo"/>
+    <result column="refund_time" property="refundTime"/>
+    <result column="is_deleted" property="deleted"/>
+    <result column="create_time" property="createTime"/>
+    <result column="update_time" property="updateTime"/>
+  </resultMap>
+</mapper>

@@ -1,0 +1,42 @@
+name: T1
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: second_mall
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+          MYSQL_USER: ci
+          MYSQL_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping -h localhost" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: node checks/migration.mjs schema && node --test checks/migration.mjs
+      - name: Verify repeatable migration on an empty database
+        env:
+          FLYWAY_URL: jdbc:mysql://127.0.0.1:3306/second_mall?allowPublicKeyRetrieval=true&useSSL=false
+          FLYWAY_USER: ci
+          FLYWAY_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          mvn -B flyway:migrate
+          mvn -B flyway:migrate flyway:validate
+          export MYSQL_PWD="$FLYWAY_PASSWORD"
+          query() { mysql -h 127.0.0.1 -u ci -N -B second_mall -e "$1"; }
+          test "$(query 'SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')" = 2
+          test "$(query 'SELECT COUNT(*) FROM category')" = 19
+          test "$(query "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='second_mall' AND table_name!='flyway_schema_history' AND table_collation='utf8mb4_0900_ai_ci'")" = 9
+          test "$(query "SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema='second_mall' AND constraint_type='FOREIGN KEY'")" = 0

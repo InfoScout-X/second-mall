@@ -13,8 +13,8 @@
     ".github/**",
     "duty.json"
   ],
-  "maxChangedFiles": 4,
-  "maxChangedLines": 360,
+  "maxChangedFiles": 18,
+  "maxChangedLines": 700,
   "maxModuleOpenPrs": 1,
   "maxRepoOpenPrs": 1,
   "maxCiRetries": 0,
@@ -34,6 +34,37 @@
       ],
       "typecheckCmd": "node checks/migration.mjs schema",
       "localTestCmd": "node --test checks/migration.mjs"
+    },
+    "domain": {
+      "specPath": "checks/domain.md",
+      "reviewContext": [
+        "sql/V1__schema.sql",
+        "checks/domain.mjs",
+        "checks/MappingCheck.java",
+        "pom.xml"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/user/domain/UserDO.java",
+        "src/main/resources/mapper/user/UserMapper.xml",
+        "src/main/java/com/yufan/secondmall/user/domain/UserAddressDO.java",
+        "src/main/resources/mapper/user/UserAddressMapper.xml",
+        "src/main/java/com/yufan/secondmall/item/domain/ItemDO.java",
+        "src/main/resources/mapper/item/ItemMapper.xml",
+        "src/main/java/com/yufan/secondmall/item/domain/ItemImageDO.java",
+        "src/main/resources/mapper/item/ItemImageMapper.xml",
+        "src/main/java/com/yufan/secondmall/item/domain/CategoryDO.java",
+        "src/main/resources/mapper/item/CategoryMapper.xml",
+        "src/main/java/com/yufan/secondmall/trade/domain/OrderDO.java",
+        "src/main/resources/mapper/trade/OrderMapper.xml",
+        "src/main/java/com/yufan/secondmall/trade/domain/PaymentDO.java",
+        "src/main/resources/mapper/trade/PaymentMapper.xml",
+        "src/main/java/com/yufan/secondmall/trade/domain/RefundDO.java",
+        "src/main/resources/mapper/trade/RefundMapper.xml",
+        "src/main/java/com/yufan/secondmall/admin/domain/AuditLogDO.java",
+        "src/main/resources/mapper/admin/AuditLogMapper.xml"
+      ],
+      "typecheckCmd": "node checks/domain.mjs types",
+      "localTestCmd": "node --test checks/domain.mjs"
     }
   }
 }

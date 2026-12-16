@@ -40,3 +40,9 @@ jobs:
           test "$(query 'SELECT COUNT(*) FROM category')" = 19
           test "$(query "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='second_mall' AND table_name!='flyway_schema_history' AND table_collation='utf8mb4_0900_ai_ci'")" = 9
           test "$(query "SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema='second_mall' AND constraint_type='FOREIGN KEY'")" = 0
+      - name: Validate entity types, mappings and Java accessors
+        run: |
+          node checks/domain.mjs types
+          node --test checks/domain.mjs
+          mvn -B compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath
+          java -cp "target/classes:$(cat target/classpath)" checks/MappingCheck.java

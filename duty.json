@@ -1,0 +1,39 @@
+{
+  "defaultBranch": "main",
+  "requiredChecks": [
+    "migration"
+  ],
+  "protectedPaths": [
+    "docs/**",
+    "sql/**",
+    "config/**",
+    "checks/**",
+    "SPEC.md",
+    "pom.xml",
+    ".github/**",
+    "duty.json"
+  ],
+  "maxChangedFiles": 4,
+  "maxChangedLines": 360,
+  "maxModuleOpenPrs": 1,
+  "maxRepoOpenPrs": 1,
+  "maxCiRetries": 0,
+  "timeoutMinutes": 18,
+  "modules": {
+    "migration": {
+      "specPath": "SPEC.md",
+      "reviewContext": [
+        "sql/V1__schema.sql",
+        "sql/V2__seed.sql",
+        "checks/migration.mjs"
+      ],
+      "allowedPaths": [
+        "src/main/resources/db/migration/V1__schema.sql",
+        "src/main/resources/db/migration/V2__seed.sql",
+        "src/main/resources/application-flyway.properties"
+      ],
+      "typecheckCmd": "node checks/migration.mjs schema",
+      "localTestCmd": "node --test checks/migration.mjs"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yufan.secondmall.trade.dao.OrderMapper">
+  <resultMap id="BaseResultMap" type="com.yufan.secondmall.trade.domain.OrderDO">
+    <id column="id" property="id"/>
+    <result column="order_no" property="orderNo"/>
+    <result column="item_id" property="itemId"/>
+    <result column="item_no" property="itemNo"/>
+    <result column="item_title" property="itemTitle"/>
+    <result column="buyer_id" property="buyerId"/>
+    <result column="seller_id" property="sellerId"/>
+    <result column="item_price" property="itemPrice"/>
+    <result column="shipping_fee" property="shippingFee"/>
+    <result column="pay_amount" property="payAmount"/>
+    <result column="trade_mode" property="tradeMode"/>
+    <result column="status" property="status"/>
+    <result column="request_id" property="requestId"/>
+    <result column="cancel_reason" property="cancelReason"/>
+    <result column="receiver_name" property="receiverName"/>
+    <result column="receiver_mobile" property="receiverMobile"/>
+    <result column="receiver_address" property="receiverAddress"/>
+    <result column="deliver_channel" property="deliverChannel"/>
+    <result column="deliver_no" property="deliverNo"/>
+    <result column="pay_deadline" property="payDeadline"/>
+    <result column="paid_time" property="paidTime"/>
+    <result column="delivered_time" property="deliveredTime"/>
+    <result column="completed_time" property="completedTime"/>
+    <result column="cancel_time" property="cancelTime"/>
+    <result column="version" property="version"/>
+    <result column="is_deleted" property="deleted"/>
+    <result column="create_time" property="createTime"/>
+    <result column="update_time" property="updateTime"/>
+  </resultMap>
+</mapper>

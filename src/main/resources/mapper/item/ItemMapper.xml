@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yufan.secondmall.item.dao.ItemMapper">
+  <resultMap id="BaseResultMap" type="com.yufan.secondmall.item.domain.ItemDO">
+    <id column="id" property="id"/>
+    <result column="item_no" property="itemNo"/>
+    <result column="seller_id" property="sellerId"/>
+    <result column="category_id" property="categoryId"/>
+    <result column="title" property="title"/>
+    <result column="description" property="description"/>
+    <result column="price" property="price"/>
+    <result column="shipping_fee" property="shippingFee"/>
+    <result column="trade_mode" property="tradeMode"/>
+    <result column="meetup_place" property="meetupPlace"/>
+    <result column="condition_level" property="conditionLevel"/>
+    <result column="status" property="status"/>
+    <result column="lock_order_no" property="lockOrderNo"/>
+    <result column="audit_remark" property="auditRemark"/>
+    <result column="cover_url" property="coverUrl"/>
+    <result column="request_id" property="requestId"/>
+    <result column="version" property="version"/>
+    <result column="publish_time" property="publishTime"/>
+    <result column="sold_time" property="soldTime"/>
+    <result column="is_deleted" property="deleted"/>
+    <result column="create_time" property="createTime"/>
+    <result column="update_time" property="updateTime"/>
+  </resultMap>
+</mapper>

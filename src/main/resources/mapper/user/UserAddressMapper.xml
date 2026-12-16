@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yufan.secondmall.user.dao.UserAddressMapper">
+  <resultMap id="BaseResultMap" type="com.yufan.secondmall.user.domain.UserAddressDO">
+    <id column="id" property="id"/>
+    <result column="user_id" property="userId"/>
+    <result column="receiver_name" property="receiverName"/>
+    <result column="receiver_mobile" property="receiverMobile"/>
+    <result column="province" property="province"/>
+    <result column="city" property="city"/>
+    <result column="district" property="district"/>
+    <result column="detail" property="detail"/>
+    <result column="is_default" property="defaultAddress"/>
+    <result column="is_deleted" property="deleted"/>
+    <result column="create_time" property="createTime"/>
+    <result column="update_time" property="updateTime"/>
+  </resultMap>
+</mapper>

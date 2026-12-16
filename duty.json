@@ -15,8 +15,8 @@
   ],
   "maxChangedFiles": 18,
   "maxChangedLines": 700,
-  "maxModuleOpenPrs": 1,
-  "maxRepoOpenPrs": 1,
+  "maxModuleOpenPrs": 0,
+  "maxRepoOpenPrs": 0,
   "maxCiRetries": 0,
   "timeoutMinutes": 18,
   "modules": {
@@ -65,6 +65,20 @@
       ],
       "typecheckCmd": "node checks/domain.mjs types",
       "localTestCmd": "node --test checks/domain.mjs"
+    },
+    "validation": {
+      "specPath": "checks/validation.md",
+      "reviewContext": [
+        "checks/ValidationCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/common/validation/MoneyValidator.java",
+        "src/main/java/com/yufan/secondmall/common/validation/MobileValidator.java",
+        "src/main/java/com/yufan/secondmall/common/validation/ImageUrlValidator.java",
+        "src/main/java/com/yufan/secondmall/common/validation/ContactInfoValidator.java"
+      ],
+      "typecheckCmd": "javac -encoding UTF-8 -proc:none -d /tmp/validation src/main/java/com/yufan/secondmall/common/validation/*.java checks/ValidationCheck.java",
+      "localTestCmd": "javac -encoding UTF-8 -proc:none -d /tmp/validation src/main/java/com/yufan/secondmall/common/validation/*.java checks/ValidationCheck.java && java -cp /tmp/validation ValidationCheck"
     }
   }
 }

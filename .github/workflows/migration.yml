@@ -1,4 +1,4 @@
-name: T1
+name: Second Mall
 on: pull_request
 permissions:
   contents: read
@@ -46,3 +46,8 @@ jobs:
           node --test checks/domain.mjs
           mvn -B compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath
           java -cp "target/classes:$(cat target/classpath)" checks/MappingCheck.java
+      - name: Check price, shipping, mobile, title and image rules
+        if: hashFiles('src/main/java/com/yufan/secondmall/common/validation/*.java') != ''
+        run: |
+          javac -encoding UTF-8 -proc:none -cp target/classes -d target/test-classes checks/ValidationCheck.java
+          java -cp target/classes:target/test-classes ValidationCheck

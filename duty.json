@@ -207,6 +207,29 @@
       ],
       "typecheckCmd": "sh checks/t3.sh compile idempotency",
       "localTestCmd": "sh checks/t3.sh test idempotency"
+    },
+    "registration": {
+      "specPath": "checks/registration-and-conflicts.md",
+      "reviewContext": [
+        "checks/RegistrationCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/user/validation/RegistrationInput.java"
+      ],
+      "typecheckCmd": "sh checks/t3.sh compile registration",
+      "localTestCmd": "sh checks/t3.sh test registration"
+    },
+    "conflict": {
+      "specPath": "checks/registration-and-conflicts.md",
+      "reviewContext": [
+        "checks/ConflictCheck.java",
+        "src/main/java/com/yufan/secondmall/common/exception/BizException.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/common/exception/StateTransitionException.java"
+      ],
+      "typecheckCmd": "sh checks/t3.sh compile conflict",
+      "localTestCmd": "sh checks/t3.sh test conflict"
     }
   }
 }

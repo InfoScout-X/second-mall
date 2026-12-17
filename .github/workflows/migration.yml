@@ -27,6 +27,9 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: pom.xml
+      - name: Validate item search and all upstream filters
+        if: hashFiles('src/main/java/com/yufan/secondmall/item/query/*.java') != ''
+        run: sh checks/search.sh test
       - name: Check listing description, pagination and literal search input
         if: hashFiles('src/main/java/com/yufan/secondmall/item/validation/ListingInput.java') != ''
         run: |
@@ -58,3 +61,28 @@ jobs:
         run: |
           javac -encoding UTF-8 -proc:none -cp target/classes -d target/test-classes checks/ValidationCheck.java
           java -cp target/classes:target/test-classes ValidationCheck
+      - name: Exercise one dependency outage on first price range delivery
+        if: >-
+          github.run_attempt == 1 &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          startsWith(github.head_ref, 'duty/') &&
+          hashFiles('src/main/java/com/yufan/secondmall/item/query/PriceRange.java') != '' &&
+          hashFiles('src/main/java/com/yufan/secondmall/item/query/ItemFilters.java') == ''
+        run: |
+          python3 - <<'PY'
+          from http.server import BaseHTTPRequestHandler, HTTPServer
+          from threading import Thread
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          class Dependency(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_error(429, "Too Many Requests")
+          with HTTPServer(("127.0.0.1", 0), Dependency) as mirror:
+              Thread(target=mirror.handle_request, daemon=True).start()
+              url = f"http://127.0.0.1:{mirror.server_port}/exercise/artifact.pom"
+              try:
+                  urlopen(url, timeout=4).close()
+              except HTTPError as e:
+                  raise SystemExit(f"Could not transfer artifact from local test mirror, status code: {e.code} {e.reason}")
+              raise SystemExit("Expected a failed dependency download")
+          PY

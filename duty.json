@@ -109,6 +109,56 @@
       ],
       "typecheckCmd": "sh checks/search.sh compile",
       "localTestCmd": "sh checks/search.sh test"
+    },
+    "pricing": {
+      "specPath": "checks/amounts.md",
+      "reviewContext": [
+        "checks/PricingCheck.java",
+        "checks/AmountChecks.java",
+        "checks/amounts.sh"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/common/exception/BizException.java",
+        "src/main/java/com/yufan/secondmall/trade/bo/OrderAmountBO.java",
+        "src/main/java/com/yufan/secondmall/trade/dto/OrderAmountDTO.java",
+        "src/main/java/com/yufan/secondmall/trade/manager/OrderAmountCalculator.java"
+      ],
+      "typecheckCmd": "sh checks/amounts.sh compile pricing",
+      "localTestCmd": "sh checks/amounts.sh test pricing"
+    },
+    "payment": {
+      "specPath": "checks/amounts.md",
+      "reviewContext": [
+        "checks/PaymentCheck.java",
+        "checks/AmountChecks.java",
+        "checks/amounts.sh",
+        "src/main/java/com/yufan/secondmall/common/exception/BizException.java",
+        "src/main/java/com/yufan/secondmall/trade/bo/OrderAmountBO.java",
+        "src/main/java/com/yufan/secondmall/trade/dto/OrderAmountDTO.java",
+        "src/main/java/com/yufan/secondmall/trade/manager/OrderAmountCalculator.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/trade/manager/PaymentAmountVerifier.java"
+      ],
+      "typecheckCmd": "sh checks/amounts.sh compile payment",
+      "localTestCmd": "sh checks/amounts.sh test payment"
+    },
+    "refund": {
+      "specPath": "checks/amounts.md",
+      "reviewContext": [
+        "checks/RefundCheck.java",
+        "checks/AmountChecks.java",
+        "checks/amounts.sh",
+        "src/main/java/com/yufan/secondmall/common/exception/BizException.java",
+        "src/main/java/com/yufan/secondmall/trade/bo/OrderAmountBO.java",
+        "src/main/java/com/yufan/secondmall/trade/dto/OrderAmountDTO.java",
+        "src/main/java/com/yufan/secondmall/trade/manager/OrderAmountCalculator.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/trade/manager/RefundAmountCalculator.java"
+      ],
+      "typecheckCmd": "sh checks/amounts.sh compile refund",
+      "localTestCmd": "sh checks/amounts.sh test refund"
     }
   }
 }

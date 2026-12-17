@@ -27,6 +27,8 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: pom.xml
+      - name: Check order pricing, payment matching and full refunds
+        run: sh checks/amounts.sh test all
       - name: Validate item search and all upstream filters
         if: hashFiles('src/main/java/com/yufan/secondmall/item/query/*.java') != ''
         run: sh checks/search.sh test

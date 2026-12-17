@@ -81,6 +81,8 @@ public class SettlementDbCheck {
             fixture(c,2);
             rejects(c,1,"PY1","TX1","12.79","WRONG_AMOUNT");
             rejects(c,1,"PY2","TX1","12.80","OTHER_ORDER");
+            // The database collation ignores case. Callback identifiers must still match exactly.
+            rejects(c,1,"py1","TX1","12.80","PAYMENT_NUMBER_CASE");
             state(c,1,false);
             exec(c,"ALTER TABLE audit_log ADD CONSTRAINT ci_force_rollback CHECK (action <> 'PAY')");
             try {
@@ -98,6 +100,7 @@ public class SettlementDbCheck {
             state(c,1,false);
             require(apply(c,1),"RETRY_AFTER_ROLLBACK");
             require(!apply(c,1),"REPLAY");
+            rejects(c,1,"py1","TX1","12.80","REPLAY_NUMBER_CASE");
             rejects(c,1,"PY1","TX1","12.81","REPLAY_AMOUNT");
             rejects(c,1,"PY1","DIFFERENT","12.80","REPLAY_KEY");
             rejects(c,2,"PY2","TX1","12.80","TX_UNIQUE");

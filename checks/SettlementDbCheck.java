@@ -83,7 +83,17 @@ public class SettlementDbCheck {
             rejects(c,1,"PY2","TX1","12.80","OTHER_ORDER");
             state(c,1,false);
             exec(c,"ALTER TABLE audit_log ADD CONSTRAINT ci_force_rollback CHECK (action <> 'PAY')");
-            try {rejects(c,1,"PY1","TX1","12.80","FORCED_FAILURE");}
+            try {
+                apply(c,1);
+                require(false,"MISSING_AUDIT_WRITE");
+            } catch (SQLException | RuntimeException failure) {
+                // Only our named constraint proves the transaction reached the audit insert.
+                Throwable cause=failure;
+                while(cause!=null && !(cause instanceof SQLException)) cause=cause.getCause();
+                if(!(cause instanceof SQLException sql) || sql.getErrorCode()!=3819 ||
+                        !String.valueOf(sql.getMessage()).contains("ci_force_rollback")) throw failure;
+                require(c.getAutoCommit(),"FORCED_FAILURE_CONNECTION");
+            }
             finally {exec(c,"ALTER TABLE audit_log DROP CHECK ci_force_rollback");}
             state(c,1,false);
             require(apply(c,1),"RETRY_AFTER_ROLLBACK");

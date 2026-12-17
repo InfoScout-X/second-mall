@@ -11,3 +11,5 @@ OrderTransitions 提供 public static int next(int state, String event, int befo
 PaymentSettlement 提供 public static boolean settle(java.sql.Connection c, String orderNo, String paymentNo, String thirdTradeNo, String amount) throws java.sql.SQLException。仅处理已验签的 MOCKPAY 成功回调。传入独占、初始 autoCommit=true 的连接，已有事务必须在接触 SQL 之前用 IllegalArgumentException、IllegalStateException 或 SQLException 拒绝，不关连接。事务内锁定未删除订单及匹配支付单，核对订单金额快照（使用 PaymentAmountVerifier）和支付单金额。严格匹配单号与第三方流水，非空且非纯空白。成功首次入账返回 true，仅同一已成功支付、同流水、金额正确的重放返回 false，不再写任何记录。其余冲突（含取消、商品不属于本单、错单、流水冲突等）拒绝并抛异常，不能当作重放。状态迁移使用 OrderTransitions.next。使用预编译 SQL。
 
 同一事务内由 CREATED + PENDING 变为 PAID + SUCCESS，写两个 paid_time 和 third_trade_no；仅将该订单锁定的商品 3→4（锁单号一致、未删除），写 sold_time；订单和商品 version 各加一。插入一条 audit_log（biz_type=2、biz_no=订单号、action=PAY、before_status=0、after_status=1、operator_type=3）。检查更新行数，任一步异常全部回滚并抛出，结束恢复 autoCommit。并发重放只能一次成功。退款原路补偿及对外 HTTP 接口另批交付。离线检查编译并核对金额、状态与调用契约，MySQL 实跑由 CI 执行。
+
+按 SQL 占位符顺序绑定参数。商品 id 是 BIGINT，lock_order_no 是订单号字符串，两者不能互换。回滚验收必须触发指定的审计表约束 ci_force_rollback，保留原始 SQLException 或异常链，不能用更早发生的 SQL 错误代替。移除约束后同一笔支付应能入账。

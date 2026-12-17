@@ -185,6 +185,28 @@
       ],
       "typecheckCmd": "sh checks/settlement.sh compile settlement",
       "localTestCmd": "sh checks/settlement.sh test settlement"
+    },
+    "itemstate": {
+      "specPath": "checks/item-and-requests.md",
+      "reviewContext": [
+        "checks/ItemStateCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/item/manager/ItemTransitions.java"
+      ],
+      "typecheckCmd": "sh checks/t3.sh compile itemstate",
+      "localTestCmd": "sh checks/t3.sh test itemstate"
+    },
+    "idempotency": {
+      "specPath": "checks/item-and-requests.md",
+      "reviewContext": [
+        "checks/GuardCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/common/idempotency/IdempotentGuard.java"
+      ],
+      "typecheckCmd": "sh checks/t3.sh compile idempotency",
+      "localTestCmd": "sh checks/t3.sh test idempotency"
     }
   }
 }

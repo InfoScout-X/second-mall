@@ -25,6 +25,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
+          cache-dependency-path: pom.xml
+      - name: Check listing description, pagination and literal search input
+        if: hashFiles('src/main/java/com/yufan/secondmall/item/validation/ListingInput.java') != ''
+        run: |
+          javac -encoding UTF-8 -proc:none -d target/listing src/main/java/com/yufan/secondmall/item/validation/ListingInput.java checks/ListingCheck.java
+          java -cp target/listing ListingCheck
       - run: node checks/migration.mjs schema && node --test checks/migration.mjs
       - name: Verify repeatable migration on an empty database
         env:

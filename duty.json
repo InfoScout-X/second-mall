@@ -79,6 +79,17 @@
       ],
       "typecheckCmd": "javac -encoding UTF-8 -proc:none -d /tmp/validation src/main/java/com/yufan/secondmall/common/validation/*.java checks/ValidationCheck.java",
       "localTestCmd": "javac -encoding UTF-8 -proc:none -d /tmp/validation src/main/java/com/yufan/secondmall/common/validation/*.java checks/ValidationCheck.java && java -cp /tmp/validation ValidationCheck"
+    },
+    "listing": {
+      "specPath": "checks/listing.md",
+      "reviewContext": [
+        "checks/ListingCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/item/validation/ListingInput.java"
+      ],
+      "typecheckCmd": "javac -encoding UTF-8 -proc:none -d /tmp/listing src/main/java/com/yufan/secondmall/item/validation/ListingInput.java checks/ListingCheck.java",
+      "localTestCmd": "javac -encoding UTF-8 -proc:none -d /tmp/listing src/main/java/com/yufan/secondmall/item/validation/ListingInput.java checks/ListingCheck.java && java -cp /tmp/listing ListingCheck"
     }
   }
 }

@@ -63,3 +63,15 @@ jobs:
         run: |
           javac -encoding UTF-8 -proc:none -cp target/classes -d target/test-classes checks/ValidationCheck.java
           java -cp target/classes:target/test-classes ValidationCheck
+      - name: Verify all order transitions
+        if: hashFiles('src/main/java/com/yufan/secondmall/trade/manager/OrderTransitions.java') != ''
+        run: sh checks/settlement.sh test transition
+      - name: Verify MySQL rollback, settlement and concurrent replay
+        if: hashFiles('src/main/java/com/yufan/secondmall/trade/manager/PaymentSettlement.java') != ''
+        env:
+          CI_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          sh checks/settlement.sh test settlement
+          driver="$HOME/.m2/repository/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar"
+          test -s "$driver"
+          java -cp "target/classes:$driver" checks/SettlementDbCheck.java mysql

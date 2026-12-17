@@ -159,6 +159,32 @@
       ],
       "typecheckCmd": "sh checks/amounts.sh compile refund",
       "localTestCmd": "sh checks/amounts.sh test refund"
+    },
+    "transition": {
+      "specPath": "checks/settlement.md",
+      "reviewContext": [
+        "checks/TransitionCheck.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/trade/manager/OrderTransitions.java"
+      ],
+      "typecheckCmd": "sh checks/settlement.sh compile transition",
+      "localTestCmd": "sh checks/settlement.sh test transition"
+    },
+    "settlement": {
+      "specPath": "checks/settlement.md",
+      "reviewContext": [
+        "checks/TransitionCheck.java",
+        "checks/SettlementDbCheck.java",
+        "sql/V1__schema.sql",
+        "src/main/java/com/yufan/secondmall/trade/manager/OrderTransitions.java",
+        "src/main/java/com/yufan/secondmall/trade/manager/PaymentAmountVerifier.java"
+      ],
+      "allowedPaths": [
+        "src/main/java/com/yufan/secondmall/trade/manager/PaymentSettlement.java"
+      ],
+      "typecheckCmd": "sh checks/settlement.sh compile settlement",
+      "localTestCmd": "sh checks/settlement.sh test settlement"
     }
   }
 }
